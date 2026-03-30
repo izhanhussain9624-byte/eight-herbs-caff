@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --radius: 1rem;
+  --primary: oklch(0.64 0.22 265);
+}
+
+.dark {
+  --background: oklch(0.05 0.01 240);
+  --foreground: oklch(0.9 0.01 240);
+  --card: oklch(0.1 0.02 240);
+  --card-foreground: oklch(0.9 0.01 240);
+  --popover: oklch(0.1 0.02 240);
+  --popover-foreground: oklch(0.9 0.01 240);
+  --primary: oklch(0.72 0.2 265);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.15 0.02 240);
+  --muted-foreground: oklch(0.6 0.01 240);
+  --accent: oklch(0.15 0.02 240);
+  --border: oklch(1 0 0 / 15%);
+  --ring: oklch(0.72 0.2 265);
+}
+
+/* Glass effect utility */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.testimonial-card {
+  position: absolute;
+  width: 100%;
+  max-width: 500px;
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.4s ease;
+  user-select: none;
+  cursor: grab;
+  border-radius: 1.5rem;
+}
+
+.testimonial-card.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.pagination-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted-foreground);
+  opacity: 0.3;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.pagination-dot.active {
+  width: 24px;
+  border-radius: 4px;
+  background: var(--primary);
+  opacity: 1;
+}

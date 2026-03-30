@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eight Herbs Cafe | Modern Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f7b733;
+            --background: #050505;
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--background);
+            color: white;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.06);
+        }
+        #shader-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .veg-icon {
+            width: 20px;
+            height: 20px;
+            border: 1px solid #10b981;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            background: white;
+        }
+        .veg-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+        .add-btn {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover .add-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <div id="shader-container" class="absolute inset-0"></div>
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-7xl md:text-9xl font-extrabold tracking-tighter text-white drop-shadow-2xl">
+                8 HERBS <br>
+                <span class="text-4xl md:text-6xl font-light text-white/70">एट हर्ब्स कैफे</span>
+            </h1>
+            <p class="mt-6 text-lg md:text-2xl text-white/80 max-w-2xl mx-auto">
+                Where Nature's Best Herbs Meet Agra's Finest Flavors.
+            </p>
+            <div class="mt-10 flex gap-4 justify-center">
+                <a href="#menu" class="px-8 py-3 bg-[#f7b733] text-black rounded-full font-bold hover:scale-105 transition">Explore Menu</a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Eight+Herbs+Cafe+Agra" target="_blank" class="px-8 py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full font-bold hover:bg-white/20 transition">Get Directions</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 px-8 max-w-7xl mx-auto">
+        <div class="mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Popular Delights</h2>
+            <div class="h-1 w-20 bg-[#f7b733]"></div>
+        </div>
+        
+        <div class="menu-grid">
+            <!-- Card 1 -->
+            <div class="glass-card rounded-3xl overflow-hidden group">
+                <div class="relative h-56 overflow-hidden">
+                    <img src="pizza.png" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Pizza">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div class="absolute top-4 right-4 veg-icon">
+                        <div class="veg-dot"></div>
+                    </div>
+                    <div class="absolute bottom-4 left-0 right-0 flex justify-center">
+                        <button class="add-btn px-8 py-2 bg-white/90 text-black rounded-xl font-bold text-sm uppercase shadow-xl hover:bg-[#f7b733]">Add</button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-baseline gap-2 mb-2">
+                        <span class="text-xl font-bold italic">₹320</span>
+                        <span class="text-sm line-through opacity-50">₹400</span>
+                        <span class="text-xs font-bold text-green-400">SAVE ₹80</span>
+                    </div>
+                    <p class="text-sm opacity-60 mb-2">Medium (8 Slices)</p>
+                    <h3 class="text-xl font-bold">8H Special Pizza</h3>
+                    <div class="mt-4 flex items-center gap-2 text-xs opacity-50">
+                        <i data-lucide="clock" class="w-3 h-3"></i> 20 mins
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="glass-card rounded-3xl overflow-hidden group">
+                <div class="relative h-56 overflow-hidden">
+                    <img src="rolls.png" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Rolls">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div class="absolute top-4 right-4 veg-icon">
+                        <div class="veg-dot"></div>
+                    </div>
+                    <div class="absolute bottom-4 left-0 right-0 flex justify-center">
+                        <button class="add-btn px-8 py-2 bg-white/90 text-black rounded-xl font-bold text-sm uppercase shadow-xl hover:bg-[#f7b733]">Add</button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-baseline gap-2 mb-2">
+                        <span class="text-xl font-bold italic">₹180</span>
+                        <span class="text-sm line-through opacity-50">₹240</span>
+                        <span class="text-xs font-bold text-green-400">SAVE ₹60</span>
+                    </div>
+                    <p class="text-sm opacity-60 mb-2">6 Pieces</p>
+                    <h3 class="text-xl font-bold">Dragon Rolls</h3>
+                    <div class="mt-4 flex items-center gap-2 text-xs opacity-50">
+                        <i data-lucide="clock" class="w-3 h-3"></i> 12 mins
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="glass-card rounded-3xl overflow-hidden group">
+                <div class="relative h-56 overflow-hidden">
+                    <img src="sizzler.png" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Sizzler">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div class="absolute top-4 right-4 veg-icon">
+                        <div class="veg-dot"></div>
+                    </div>
+                    <div class="absolute bottom-4 left-0 right-0 flex justify-center">
+                        <button class="add-btn px-8 py-2 bg-white/90 text-black rounded-xl font-bold text-sm uppercase shadow-xl hover:bg-[#f7b733]">Add</button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-baseline gap-2 mb-2">
+                        <span class="text-xl font-bold italic">₹380</span>
+                        <span class="text-sm line-through opacity-50">₹450</span>
+                        <span class="text-xs font-bold text-green-400">SAVE ₹70</span>
+                    </div>
+                    <p class="text-sm opacity-60 mb-2">Serves 2</p>
+                    <h3 class="text-xl font-bold">Chinese Sizzler Platter</h3>
+                    <div class="mt-4 flex items-center gap-2 text-xs opacity-50">
+                        <i data-lucide="clock" class="w-3 h-3"></i> 25 mins
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 px-8 bg-black/40">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-12">Guest Book</h2>
+            <div class="glass-card p-12 rounded-[3rem] relative">
+                <i data-lucide="quote" class="absolute top-8 left-8 w-12 h-12 opacity-10"></i>
+                <p class="text-2xl italic leading-relaxed mb-8">
+                    "This is definitely the underrated place in this Area. The prices are competitive. The ambience is great with AC indoors and ample sitting space. The quality of the food is fine."
+                </p>
+                <div class="flex items-center justify-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center font-bold">AS</div>
+                    <div class="text-left">
+                        <h4 class="font-bold">Abhiranjan Sharma</h4>
+                        <p class="text-xs opacity-50">Local Guide • 5 Stars</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/10 text-center opacity-50 text-sm">
+        <p>© 2026 Eight Herbs Cafe Agra. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Shader Animation Logic
+        const container = document.getElementById('shader-container');
+        const vertexShader = `void main() { gl_Position = vec4( position, 1.0 ); }`;
+        const fragmentShader = `
+            #define TWO_PI 6.2831853072
+            precision highp float;
+            uniform vec2 resolution;
+            uniform float time;
+            void main(void) {
+                vec2 uv = (gl_FragCoord.xy * 2.0 - resolution.xy) / min(resolution.x, resolution.y);
+                float t = time*0.05;
+                float lineWidth = 0.002;
+                vec3 color = vec3(0.0);
+                for(int j = 0; j < 3; j++){
+                    for(int i=0; i < 5; i++){
+                        color[j] += lineWidth*float(i*i) / abs(fract(t - 0.01*float(j)+float(i)*0.01)*5.0 - length(uv) + mod(uv.x+uv.y, 0.2));
+                    }
+                }
+                gl_FragColor = vec4(color[0],color[1],color[2],1.0);
+            }
+        `;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.Camera();
+        camera.position.z = 1;
+        const renderer = new THREE.WebGLRenderer();
+        renderer.setPixelRatio(window.devicePixelRatio);
+        container.appendChild(renderer.domElement);
+
+        const uniforms = {
+            time: { type: "f", value: 1.0 },
+            resolution: { type: "v2", value: new THREE.Vector2() }
+        };
+
+        const material = new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader });
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+        scene.add(mesh);
+
+        function resize() {
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            uniforms.resolution.value.x = renderer.domElement.width;
+            uniforms.resolution.value.y = renderer.domElement.height;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            uniforms.time.value += 0.05;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Entry Animations
+        gsap.from("h1", { opacity: 0, y: 50, duration: 1.5, ease: "power4.out" });
+        gsap.from(".glass-card", {
+            scrollTrigger: ".glass-card",
+            opacity: 0,
+            y: 50,
+            stagger: 0.2,
+            duration: 1
+        });
+    </script>
+</body>
+</html>
